@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Hajira</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1f1f1f;
+      --secondary: #e8c3b9;
+      --accent: #a67c87;
+      --light: #fff;
+      --shadow: 0 4px 25px rgba(0, 0, 0, 0.3);
+      --hover-bg: #2a2a2a;
+      --card-bg: #f5f5f5;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    section {
+      padding: 80px 0;
+      animation: fadeInUp 1.2s ease-in-out;
+      background: var(--light);
+      color: var(--primary);
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .custom-navbar {
+      background: var(--primary);
+      box-shadow: var(--shadow);
+      transition: background 0.3s ease;
+      position: fixed;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    .custom-navbar .navbar-brand {
+      color: var(--secondary);
+      font-weight: bold;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .custom-navbar .nav-link {
+      color: var(--light);
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .custom-navbar .nav-link:hover {
+      color: var(--accent);
+      transform: scale(1.1);
+    }
+
+    .hero-section {
+      height: 90vh;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: var(--light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-section h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .hero-section p {
+      font-size: 1.3rem;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .btn-custom {
+      background: var(--secondary);
+      color: var(--primary);
+      margin: 10px;
+      transition: 0.3s;
+      border-radius: 8px;
+      padding: 10px 20px;
+      border: 2px solid var(--secondary);
+      text-decoration: none;
+    }
+
+    .btn-custom:hover {
+      background: var(--accent);
+      color: var(--light);
+      border-color: var(--accent);
+      transform: scale(1.05);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-outline-custom {
+      border: 2px solid var(--light);
+      color: var(--light);
+      background: transparent;
+      margin: 10px;
+      transition: 0.3s;
+      border-radius: 8px;
+      padding: 10px 20px;
+    }
+
+    .btn-outline-custom:hover {
+      background: var(--light);
+      color: var(--primary);
+      transform: scale(1.05);
+    }
+
+    .about-section {
+      border-top: 2px solid var(--accent);
+      border-bottom: 2px solid var(--accent);
+      background: var(--secondary);
+    }
+
+    .about-text {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--primary);
+    }
+
+    .profile-img-circle {
+      max-width: 100%;
+      height: auto;
+      margin-bottom: 44px;
+      /* border-radius: 50%; */
+      object-fit: cover;
+      border: 6px solid var(--accent);
+      box-shadow: var(--shadow);
+      transition: transform 0.4s ease;
+    }
+
+    .profile-img-circle:hover {
+      transform: scale(1.08);
+    }
+
+    .skills-section {
+      background: var(--primary);
+      color: var(--light);
+    }
+
+    .custom-progress {
+      background: linear-gradient(90deg, var(--secondary), var(--accent));
+      color: #fff;
+      font-weight: 600;
+      transition: width 0.6s ease-in-out;
+    }
+
+    .progress {
+      background: #3a3a3a;
+      border-radius: 10px;
+      height: 25px;
+      overflow: hidden;
+    }
+
+    .project-section {
+      background: var(--secondar);
+    }
+
+    .project-section .row {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .project-section .col-md-3 {
+      display: flex;
+      margin-bottom: 30px;
+    }
+
+    .project-section .card {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+    }
+
+    .project-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      border-radius: 10px;
+      transition: transform 0.3s;
+    }
+
+    .project-img:hover {
+      transform: scale(1.05);
+    }
+
+    .project-section h4 {
+      margin-top: 7px;
+      font-weight: 600;
+      color: var(--primary);
+      min-height: 50px;
+    }
+
+    .hover-card {
+      transition: transform 0.3s, box-shadow 0.3s;
+      border-radius: 12px;
+      background: var(--light);
+    }
+
+    .hover-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow);
+    }
+
+    .btn {
+      background-color: var(--accent);
+      color: var(--light);
+      padding: 10px 20px;
+      border: none;
+      border-radius: 30px;
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: var(--shadow);
+      margin-top: auto;
+    }
+
+    .btn:hover {
+      background-color: var(--secondary);
+      color: var(--primary);
+      transform: scale(1.05);
+    }
+
+    .certifications-section {
+      background: var(--secondary);
+    }
+
+    .certifications-section .row {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .certifications-section .col-md-3 {
+      display: flex;
+      margin-bottom: 30px;
+    }
+
+    .certifications-section .card {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+    }
+
+    .certificate-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      border-radius: 10px;
+      transition: transform 0.3s;
+    }
+
+    .certificate-img:hover {
+      transform: scale(1.05);
+    }
+
+    .certifications-section h4 {
+      margin-top: 10px;
+      font-weight: 600;
+      color: var(--primary);
+      min-height: 50px;
+    }
+
+    .hover-card {
+      transition: transform 0.3s, box-shadow 0.3s;
+      border-radius: 12px;
+      background: var(--light);
+    }
+
+    .hover-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow);
+    }
+
+    .btn {
+      background-color: var(--accent);
+      color: var(--light);
+      padding: 10px 20px;
+      border: none;
+      border-radius: 30px;
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: var(--shadow);
+      margin-top: auto;
+    }
+
+    .btn:hover {
+      background-color: var(--secondary);
+      color: var(--primary);
+      transform: scale(1.05);
+    }
+
+    .testimonials-section {
+      background: var(--light);
+    }
+
+    .testimonial-carousel {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+      height: 350px;
+      overflow: hidden;
+    }
+
+    .carousel-slides {
+      position: relative;
+    }
+
+    .carousel-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .carousel-slide:nth-child(1) {
+      animation: fadeSlide 25s infinite 0s;
+    }
+
+    .carousel-slide:nth-child(2) {
+      animation: fadeSlide 25s infinite 5s;
+    }
+
+    .carousel-slide:nth-child(3) {
+      animation: fadeSlide 25s infinite 10s;
+    }
+
+    .carousel-slide:nth-child(4) {
+      animation: fadeSlide 25s infinite 15s;
+    }
+
+    .carousel-slide:nth-child(5) {
+      animation: fadeSlide 25s infinite 20s;
+    }
+
+    @keyframes fadeSlide {
+
+      0%,
+      20% {
+        opacity: 1;
+      }
+
+      25%,
+      100% {
+        opacity: 0;
+      }
+    }
+
+    .testimonial-card {
+      background: var(--secondary);
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+      text-align: center;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .testimonial-img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      object-fit: cover;
+    }
+
+    .contact-section {
+      border-top: 2px solid var(--accent);
+      background: var(--primary);
+      color: var(--light);
+    }
+
+    .contact-form .form-control {
+      border: 2px solid var(--accent);
+      background: var(--light);
+      color: var(--primary);
+      transition: border-color 0.3s;
+    }
+
+    .contact-form .form-control:focus {
+      border-color: var(--secondary);
+      box-shadow: none;
+    }
+
+    .social-icons a {
+      margin-right: 15px;
+      font-size: 1rem;
+      color: var(--secondary);
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: var(--accent);
+      transform: scale(1.2);
+    }
+
+    footer {
+      background: var(--primary);
+      color: var(--light);
+      text-align: center;
+      padding: 20px;
+    }
+
+    @media(max-width:768px) {
+      .hero-section h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero-section p {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light custom-navbar">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Hajira</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#project">Project</a></li>
+          <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
+          <li class="nav-item"><a class="nav-link" href="#Words that inspire">Words that inspire</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section text-center d-flex align-items-center justify-content-center">
+    <div>
+      <h1>Hi, I'm Hajira</h1>
+      <p>Web Developer | Creative Designer | UI/UX Designer</p>
+      <a href="resume.pdf" download class="btn-custom">Download Resume</a>
+      <a href="#project" class="btn-custom">View my works</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section py-5">
+    <div class="container">
+      <h2 class="text-center mb-5">About Me</h2>
+      <div class="row align-items-center">
+        <div class="col-md-4 text-center">
+          <img src="https://i.pinimg.com/1200x/77/4f/95/774f95d7275e8cddaf18216591ada5c9.jpg" alt="Profile"
+            class="profile-img-circle">
+        </div>
+        <div class="col-md-8">
+          <p class="about-text">
+          <p>
+            Hello! I'm <strong>Hajira</strong>, a Bachelor of Arts graduate in English with a deep love for creativity
+            and learning.
+            My journey started with literature, stories, and imagination, but my desire to become independent and
+            financially strong led me to explore the world of technology.
+            I chose <strong>Web Development</strong> because it allows me to turn ideas into reality and express
+            creativity through design and code.
+            I believe that every website has a story to tell, and I want to be the one who brings those stories to life.
+            As a self-learner, I enjoy exploring new tools, improving my skills, and building projects that make a
+            difference.
+            I’m passionate about creating clean, modern, and user-friendly designs that connect people with purpose.
+            My goal is to grow as a professional developer, work on meaningful projects, and inspire others to chase
+            their dreams fearlessly.
+            I’m proud of the progress I’ve made and excited for the endless possibilities ahead.
+            Every line of code I write takes me one step closer to the independent life I dream of living.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section py-5">
+      <div class="container">
+        <h2 class="text-center">Skills</h2>
+        <div class="row mt-4">
+          <div class="col-md-6">
+            <h5>HTML & CSS</h5>
+            <div class="progress mb-3">
+              <div class="progress-bar custom-progress" style="width:95%;">95%</div>
+            </div>
+            <h5>Bootstrap</h5>
+            <div class="progress mb-3">
+              <div class="progress-bar custom-progress" style="width:90%;">90%</div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <h5>UI/UX Design</h5>
+            <div class="progress mb-3">
+              <div class="progress-bar custom-progress" style="width:85%;">85%</div>
+            </div>
+            <h5>React</h5>
+            <div class="progress mb-3">
+              <div class="progress-bar custom-progress" style="width:75%;">75%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project -->
+    <section id="project" class="project-section py-5">
+      <div class="container">
+        <h2 class="text-center">projects</h2>
+        <div class="row mt-4">
+          <div class="col-md-3 col-sm-6">
+            <div class="card hover-card p-3 text-center">
+              <img src="https://i.pinimg.com/736x/d6/e5/2b/d6e52b1daf2e35bad74922621aa78655.jpg" class="project-img"
+                alt="project 1">
+              <h4 class="mt-3">Sign up & sign in page</h4>
+              <a href="https://hajira678.github.io/register1/" class="btn">View</a>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="card hover-card p-3 text-center">
+              <img src="https://i.pinimg.com/736x/35/c6/0b/35c60bfdfba5a47ea25763d0f857aa4d.jpg" class="project-img"
+                alt="project 2">
+              <h4 class="mt-3">makeup & beauty product </h4>
+              <a href="https://www.sugarcosmetics.com/?srsltid=AfmBOor1i1IvSltSNpv4X7YjZHkxv-FoJFqHzuvffu-sNc0t6VQLepOs"
+                class="btn">View</a>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="card hover-card p-3 text-center">
+              <img src="https://i.pinimg.com/1200x/af/28/45/af2845622fe92ee807b8c681779cab4e.jpg" class="project-img"
+                alt="project3">
+              <h4 class="mt-3"> poster</h4>
+              <a href="#" class="btn">View</a>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="card hover-card p-3 text-center">
+              <img src="https://i.pinimg.com/736x/a5/3c/96/a53c9693c60ba12d2d3ef181a7eba0c5.jpg" class="project-img"
+                alt="project 4">
+              <h4 class="mt-3">portfolio</h4>
+              <a href="#" class="btn">View</a>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-6">
+            <div class="card hover-card p-3 text-center">
+              <img src="https://i.pinimg.com/1200x/58/f9/3f/58f93fea99aa158288ab51d03089e020.jpg"
+                class="certificate-img" alt="project 5">
+              <h4 class="mt-3">Beats</h4>
+              <a href="#" class="btn">View</a>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="card hover-card p-3 text-center">
+              <img src="https://i.pinimg.com/1200x/13/df/04/13df04ac331d43ccb62202507e53f7cf.jpg"
+                class="certificate-img" alt="project 6">
+              <h4 class="mt-3">food blog</h4>
+              <a href="#" class="btn">View</a>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="card hover-card p-3 text-center">
+              <img src="https://i.pinimg.com/736x/e2/6f/80/e26f80ecb2abe5876e26cb1055f211f2.jpg" class="certificate-img"
+                alt="project 7">
+              <h4 class="mt-3">fashion style</h4>
+              <a href="#" class="btn">View</a>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="card hover-card p-3 text-center">
+              <img src="https://i.pinimg.com/736x/34/4c/40/344c40ba3063ced3fc4aa95aea2f5c6d.jpg" class="certificate-img"
+                alt="project 8">
+              <h4 class="mt-3">Nike</h4>
+              <a href="#" class="btn">View</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="certifications-section py-5">
+      <div class="container">
+        <h2 class="text-center">Certifications</h2>
+        <div class="row mt-4">
+          <div class="col-md-3 col-sm-6">
+            <div class="card hover-card p-3 text-center">
+              <img src="https://i.pinimg.com/1200x/39/e3/d1/39e3d17773b81136804043e213effba0.jpg"
+                class="certificate-img" alt="Certificate 1">
+              <h4 class="mt-3">One Day Workshop</h4>
+              <a href="certificate 1.jpg" class="btn">view</a>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="card hover-card p-3 text-center">
+              <img src="https://i.pinimg.com/1200x/6c/18/7b/6c187bd6ed939c51c5aaecb6b611fd00.jpg"
+                class="certificate-img" alt="Certificate 2">
+              <h4 class="mt-3">Chatgpt as your assistant</h4>
+              <a href="https://courses.analyticsvidhya.com/certificates/dvdc1fqdr7" target="_blank"
+                class="btn">verify</a>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="card hover-card p-3 text-center">
+              <img src="https://i.pinimg.com/736x/cb/a8/34/cba834909c9d7c8ba75fb5354cb86064.jpg" target="_blank"
+                class="" alt="Certificate 3">
+              <h4 class="mt-3">n8n</h4>
+              <a href="https://courses.analyticsvidhya.com/certificates/ngw63t0jrd" target="_blank"
+                class="btn">verify</a>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="card hover-card p-3 text-center">
+              <img src="https://i.pinimg.com/736x/45/03/ce/4503cef40da237654bdd7a3f13ecf9aa.jpg" class="certificate-img"
+                alt="Certificate 4">
+              <h4 class="mt-3">Vibe Coding</h4>
+              <a href="https://courses.analyticsvidhya.com/certificates/rlwl9onvi2" class="btn">verify</a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="Words that inspire" class="Testimonial">
+      <div class="container">
+        <h2 class="text-center mb-5">Word that inspire</h2>
+        <div class="testimonial-carousel">
+          <div class="carousel-slide">
+            <div class="testimonial-card text-center">
+              <img src="https://i.pinimg.com/736x/7b/15/7a/7b157aeabc108f39e8de937116c470fc.jpg"
+                class="testimonial-img mx-auto" alt="Ayesha">
+              <p class="mt-3 fs-5">"Hajira is very talented and delivered my project on time."</p>
+              <h6 class="fw-bold">- Ayesha Siddiqua</h6>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="testimonial-card text-center">
+              <img src="https://i.pinimg.com/1200x/01/4f/7d/014f7d9c65942fb58c7ccab9ed2021a4.jpg"
+                class="testimonial-img mx-auto" alt="Sheema">
+              <p class="mt-3 fs-5">"Working with her was smooth and creative. Highly recommend!"</p>
+              <h6 class="fw-bold">- Sheema</h6>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="testimonial-card text-center">
+              <img src="https://i.pinimg.com/736x/b3/c4/d8/b3c4d8b894f5eeda67b15d6ed730f3e7.jpg"
+                class="testimonial-img mx-auto" alt="Arfiya">
+              <p class="mt-3 fs-5">"Her designs are modern, clean, and full of creativity."</p>
+              <h6 class="fw-bold">- Arfiya Anjum</h6>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="testimonial-card text-center">
+              <img src="https://i.pinimg.com/736x/6b/b4/fa/6bb4fa0f9c13a64bdb14543b815e3d6a.jpg"
+                class="testimonial-img mx-auto" alt="Uzma">
+              <p class="mt-3 fs-5">"She has a great sense of style that resonates across industries."</p>
+              <h6 class="fw-bold">- Uzma Kulsum</h6>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="testimonial-card text-center">
+              <img src="https://i.pinimg.com/736x/4d/41/11/4d4111898dda57f54e2dd44f60053c03.jpg"
+                class="testimonial-img mx-auto" alt="A.Ayesha">
+              <p class="mt-3 fs-5">"Her designs are not only visually appealing but also user-friendly."</p>
+              <h6 class="fw-bold">- A.Ayesha</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section py-5">
+      <div class="container">
+        <h2 class="text-center mb-5">Contact Me</h2>
+        <div class="row justify-content-center">
+          <div class="col-md-6">
+            <form class="contact-form">
+              <div class="mb-3">
+                <input type="text" class="form-control" placeholder="Your Name" required>
+              </div>
+              <div class="mb-3">
+                <input type="email" class="form-control" placeholder="Email Address" required>
+              </div>
+              <div class="mb-3">
+                <textarea class="form-control" rows="5" placeholder="Message" required></textarea>
+              </div>
+              <button type="submit" class="btn">Send Message</button>
+            </form>
+            <div class="social-icons mt-4 text-center">
+
+              <a href="https://github.com/dashboard" target="_blank" class="social-icon mx-2"><i
+                  class="fab fa-github fa-2x"></i></a>
+              <a href="https://www.linkedin.com/in/hajira-v-k-5a014737a/" target="_blank" class="social-icon mx-2"><i
+                  class="fab fa-linkedin-in fa-2x"></i></a>
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hajira678@gmail.com" target="_blank"
+                class="social-icon mx-2"><i class="fas fa-envelope fa-2x"></i></a>
+
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center p-4">
+      &copy; 2025 Hajira. All Rights Reserved.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
